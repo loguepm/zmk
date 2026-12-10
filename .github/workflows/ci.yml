@@ -11,10 +11,25 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
       - uses: NixOS/nix-installer-action@main
+
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('**/*.nix', 'flake.lock', 'config/**') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          # Only main saves: PR caches would count against the 10 GB quota
+          # and could evict main's.
+          save: ${{ github.ref == 'refs/heads/main' }}
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 0
+          purge-primary-key: never
 
       - run: nix -vL --show-trace flake check
 
