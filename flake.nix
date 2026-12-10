@@ -29,6 +29,18 @@
           inputs',
           ...
         }:
+        let
+          python3 = pkgs.python3.override {
+            self = python3;
+            packageOverrides = _: prev: {
+              canopen = prev.canopen.overridePythonAttrs {
+                # Timing-sensitive tests, flaky on macOS: Hydra fails them too,
+                # so canopen is never cached for Darwin.
+                doCheck = !pkgs.stdenv.hostPlatform.isDarwin;
+              };
+            };
+          };
+        in
         {
           treefmt = import ./treefmt.nix;
 
@@ -80,9 +92,9 @@
             inherit (inputs'.zmk-nix.packages) update;
           };
 
-          devShells.default = pkgs.mkShellNoCC {
-            inputsFrom = [ inputs'.zmk-nix.devShells.default ];
-            packages = [
+          devShells.default = pkgs.callPackage "${zmk-nix}/nix/shell.nix" {
+            inherit python3;
+            extraPackages = [
               pkgs.nixd
               pkgs.nixfmt
               config.treefmt.build.wrapper
