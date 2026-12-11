@@ -5,7 +5,7 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: 691740c2332a652e2c1ccb7a9063004f8e6d5d8b # v0.3-branch
+      revision: acfd8e5ea76cf23ad1c9b6b99848f97a95224257 # v0.3-branch
       import: app/west.yml
     - name: zephyr
       remote: zmkfirmware
