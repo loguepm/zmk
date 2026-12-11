@@ -71,11 +71,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794098591,
-        "narHash": "sha256-Oyzzok5GhZ4DNep4reHxrfhdJo6riOI914d+OfFFfX4=",
+        "lastModified": 1795912984,
+        "narHash": "sha256-jMfaa+R7jmVKpDZZYjrGjy56s48XrgpnRDELvRjTPr4=",
         "owner": "lilyinstarlight",
         "repo": "zmk-nix",
-        "rev": "ea4fa020e822b5fd57f4c480a3c608fccd09cf94",
+        "rev": "fe13b6a4dd95c452894df4ced1290a1d1ffa33c0",
         "type": "github"
       },
       "original": {
