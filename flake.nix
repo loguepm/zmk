@@ -44,6 +44,13 @@
         {
           treefmt = import ./treefmt.nix;
 
+          # treefmt only applies statix fixes; this also fails on the warnings
+          # statix cannot fix.
+          checks.statix = pkgs.runCommandLocal "statix-check" { } ''
+            ${pkgs.lib.getExe config.treefmt.programs.statix.package} check ${./.}
+            touch $out
+          '';
+
           packages = {
             default = config.packages.firmware;
 
