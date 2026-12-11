@@ -4,9 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # deps.yml dispatches it: pull requests opened with GITHUB_TOKEN trigger no
-  # workflow.
-  workflow_dispatch:
 
 permissions: {}
 

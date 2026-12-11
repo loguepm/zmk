@@ -21,5 +21,3 @@ ZMK Studio) in `config/sofle.conf`.
 
 - `nix run .#flash` only works on Linux: zmk-nix finds the keyboard with
   `lsblk` and `findmnt`. On macOS, copy the files by hand.
-- `deps.yml` updates ZMK every week without the 7-day cooldown that
-  Dependabot applies to the flake inputs: review its pull requests closely.
