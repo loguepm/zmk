@@ -12,5 +12,6 @@
       # yamlfmt drops blank lines by default.
       settings.formatter.retain_line_breaks_single = true;
     };
+    mdformat.enable = true;
   };
 }
