@@ -29,41 +29,6 @@
             tap-ms = <20>;
         };
 
-        // Home row mods, reglages "timeless" d'urob (github.com/urob/zmk-config).
-        // Un modificateur ne se declenche que si la touche suivante est sur
-        // l'autre main ou un pouce.
-        hml: home_row_mod_left {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <280>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <120>;
-            bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = <
-                6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
-                43 44 45 46 47 48 49
-                50 51 52 53 54 55 56 57 58 59
-            >;
-            hold-trigger-on-release;
-        };
-
-        hmr: home_row_mod_right {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <280>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <120>;
-            bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = <
-                0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
-                36 37 38 39 40 41 42
-                50 51 52 53 54 55 56 57 58 59
-            >;
-            hold-trigger-on-release;
-        };
-
         td_shift_caps: tap_dance_shift_caps {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -80,7 +45,7 @@
             bindings = <
                 &kp GRAVE &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp BSLH
                 &kp TAB &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P &kp PIPE
-                &kp LSHFT &hml LCTRL A &hml RALT S &hml LGUI D &hml LSHFT F &kp G &kp H &hmr RSHFT J &hmr RGUI K &hmr RALT L &hmr RCTRL SEMI &kp SQT
+                &kp LSHFT &kp A &kp S &kp D &kp F &kp G &kp H &kp J &kp K &kp L &kp SEMI &kp SQT
                 &mt LCTRL ESC &kp Z &kp X &kp C &kp V &kp B &kp C_MUTE &kp CLCK &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp CLCK
                 &kp LALT &mo 2 &td_shift_caps &mo 1 &kp RET &kp SPACE &kp BSPC &sk RALT &mo 1 &kp RALT
             >;
